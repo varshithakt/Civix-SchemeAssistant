@@ -6,7 +6,9 @@ from pydantic import BaseModel
 from database.db import db_repo
 from eligibility.matcher import find_matching_schemes
 from nlp.explanation import simplify_scheme_language
+from nlp.embeddings import embedding_engine
 from api.documents import STORED_DOCUMENTS
+from scraper.scheme_scraper import scrape_all_schemes
 
 router = APIRouter(prefix="/api/schemes", tags=["Schemes"])
 
@@ -21,6 +23,24 @@ def get_all_schemes(category: Optional[str] = None):
     if category:
         return {"schemes": db_repo.search_by_category(category)}
     return {"schemes": db_repo.get_all()}
+
+
+@router.post("/scrape")
+def scrape_schemes_from_web():
+    """
+    Runs the live web scraper against official government scheme websites,
+    updates schemes.json with extracted metadata/highlights, reloads the repo,
+    and re-indexes semantic vector embeddings.
+    """
+    summary = scrape_all_schemes()
+    db_repo.load_schemes()
+    schemes = db_repo.get_all()
+    embedding_engine.index_schemes(schemes)
+    return {
+        "message": f"Scraped {summary['live_count']}/{summary['total']} official government portals live.",
+        "summary": summary,
+        "schemes": schemes,
+    }
 
 
 @router.get("/verify-portals")

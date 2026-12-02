@@ -11,27 +11,78 @@
       "min_age": 16,
       "max_age": 30,
       "income_limit": 250000,
-      "education": ["undergraduate", "engineering", "diploma", "higher secondary", "postgraduate"],
-      "occupation": ["student"],
-      "states": ["All"],
-      "categories": ["SC", "ST", "OBC", "EBC", "Minority", "EWS"],
+      "education": [
+        "undergraduate",
+        "engineering",
+        "diploma",
+        "higher secondary",
+        "postgraduate"
+      ],
+      "occupation": [
+        "student"
+      ],
+      "states": [
+        "All"
+      ],
+      "categories": [
+        "SC",
+        "ST",
+        "OBC",
+        "EBC",
+        "Minority",
+        "EWS"
+      ],
       "gender": "All"
     },
     "benefits": "Compulsory non-refundable tuition fees reimbursement plus annual academic/maintenance allowance directly to Aadhaar-seeded bank account.",
     "application_fields": [
-      {"field_id": "institution_name", "label": "College / Institution Name", "placeholder": "e.g. RV College of Engineering"},
-      {"field_id": "roll_number", "label": "NSP OTR / Student Enrollment No.", "placeholder": "e.g. OTR2026KA00123"}
+      {
+        "field_id": "institution_name",
+        "label": "College / Institution Name",
+        "placeholder": "e.g. RV College of Engineering"
+      },
+      {
+        "field_id": "roll_number",
+        "label": "NSP OTR / Student Enrollment No.",
+        "placeholder": "e.g. OTR2026KA00123"
+      }
     ],
     "required_documents": [
-      {"name": "Income Certificate", "code": "income_cert"},
-      {"name": "Caste / Community Certificate", "code": "caste_cert"},
-      {"name": "Bonafide Student Certificate / College ID", "code": "college_id"},
-      {"name": "Previous Year Marks Card", "code": "marks_card"},
-      {"name": "Aadhaar Card (for NSP OTR)", "code": "identity_doc"}
+      {
+        "name": "Income Certificate",
+        "code": "income_cert"
+      },
+      {
+        "name": "Caste / Community Certificate",
+        "code": "caste_cert"
+      },
+      {
+        "name": "Bonafide Student Certificate / College ID",
+        "code": "college_id"
+      },
+      {
+        "name": "Previous Year Marks Card",
+        "code": "marks_card"
+      },
+      {
+        "name": "Aadhaar Card (for NSP OTR)",
+        "code": "identity_doc"
+      }
     ],
     "source_url": "https://scholarships.gov.in",
     "apply_url": "https://scholarships.gov.in/Students",
-    "portal_name": "National Scholarship Portal (NSP)"
+    "portal_name": "National Scholarship Portal (NSP)",
+    "scrape_status": "live_scraped",
+    "scraped_at": "2026-12-02 10:39:49 UTC",
+    "scraped_from": "https://scholarships.gov.in",
+    "scraped_title": "NSP : National Scholarship Portal",
+    "scraped_excerpt": "Academic Year 2026-27 Student Institute Officer Apply For One Time Registration (OTR)",
+    "scraped_highlights": [
+      "Academic Year 2026-27 Student Institute Officer",
+      "Apply For One Time Registration (OTR)",
+      "How to seed Aadhaar with the Bank Account",
+      "List of Applicants Processed for Scholarships"
+    ]
   },
   {
     "id": "SCH002",
@@ -45,27 +96,74 @@
       "min_age": 16,
       "max_age": 28,
       "income_limit": 250000,
-      "education": ["engineering", "degree", "undergraduate", "postgraduate", "diploma"],
-      "occupation": ["student"],
-      "states": ["Karnataka"],
-      "categories": ["SC", "ST", "OBC", "Minority", "General"],
+      "education": [
+        "engineering",
+        "degree",
+        "undergraduate",
+        "postgraduate",
+        "diploma"
+      ],
+      "occupation": [
+        "student"
+      ],
+      "states": [
+        "Karnataka"
+      ],
+      "categories": [
+        "SC",
+        "ST",
+        "OBC",
+        "Minority",
+        "General"
+      ],
       "gender": "All"
     },
     "benefits": "Tuition fee reimbursement and maintenance/hostel allowance (Vidyasiri) via Direct Benefit Transfer (DBT).",
     "application_fields": [
-      {"field_id": "institution_name", "label": "Karnataka Institution Name", "placeholder": "e.g. BMS College of Engineering"},
-      {"field_id": "ssp_id", "label": "SSP Student ID", "placeholder": "e.g. SSP2026123456"}
+      {
+        "field_id": "institution_name",
+        "label": "Karnataka Institution Name",
+        "placeholder": "e.g. BMS College of Engineering"
+      },
+      {
+        "field_id": "ssp_id",
+        "label": "SSP Student ID",
+        "placeholder": "e.g. SSP2026123456"
+      }
     ],
     "required_documents": [
-      {"name": "Valid Income & Caste Certificate (RD Number)", "code": "income_cert"},
-      {"name": "Karnataka Domicile / Residence Certificate", "code": "residence_cert"},
-      {"name": "College ID / Admission Receipt", "code": "college_id"},
-      {"name": "SSLC / Previous Marks Card", "code": "marks_card"},
-      {"name": "Aadhaar Card", "code": "identity_doc"}
+      {
+        "name": "Valid Income & Caste Certificate (RD Number)",
+        "code": "income_cert"
+      },
+      {
+        "name": "Karnataka Domicile / Residence Certificate",
+        "code": "residence_cert"
+      },
+      {
+        "name": "College ID / Admission Receipt",
+        "code": "college_id"
+      },
+      {
+        "name": "SSLC / Previous Marks Card",
+        "code": "marks_card"
+      },
+      {
+        "name": "Aadhaar Card",
+        "code": "identity_doc"
+      }
     ],
     "source_url": "https://ssp.postmatric.karnataka.gov.in",
     "apply_url": "https://ssp.postmatric.karnataka.gov.in/",
-    "portal_name": "Karnataka State Scholarship Portal (SSP)"
+    "portal_name": "Karnataka State Scholarship Portal (SSP)",
+    "scrape_status": "live_scraped",
+    "scraped_at": "2026-12-02 10:39:50 UTC",
+    "scraped_from": "https://ssp.postmatric.karnataka.gov.in",
+    "scraped_title": "Redirecting...",
+    "scraped_excerpt": "If you are not redirected automatically, follow this link to SSP Karnataka .",
+    "scraped_highlights": [
+      "If you are not redirected automatically, follow this link to SSP Karnataka ."
+    ]
   },
   {
     "id": "SCH003",
@@ -79,25 +177,62 @@
       "min_age": 18,
       "max_age": 80,
       "income_limit": 300000,
-      "education": ["All"],
-      "occupation": ["farmer", "agriculture"],
-      "states": ["All"],
-      "categories": ["All"],
+      "education": [
+        "All"
+      ],
+      "occupation": [
+        "farmer",
+        "agriculture"
+      ],
+      "states": [
+        "All"
+      ],
+      "categories": [
+        "All"
+      ],
       "gender": "All"
     },
     "benefits": "₹6,000 per year transferred directly in 3 installments of ₹2,000 every 4 months.",
     "application_fields": [
-      {"field_id": "land_survey_no", "label": "Land Survey / RTC Khata No.", "placeholder": "e.g. Survey No. 42/2"},
-      {"field_id": "bank_ifsc", "label": "Aadhaar-Seeded Bank IFSC Code", "placeholder": "e.g. SBIN0001234"}
+      {
+        "field_id": "land_survey_no",
+        "label": "Land Survey / RTC Khata No.",
+        "placeholder": "e.g. Survey No. 42/2"
+      },
+      {
+        "field_id": "bank_ifsc",
+        "label": "Aadhaar-Seeded Bank IFSC Code",
+        "placeholder": "e.g. SBIN0001234"
+      }
     ],
     "required_documents": [
-      {"name": "Landholding / Ownership Record (RTC / Pahani / Khata)", "code": "land_record"},
-      {"name": "Aadhaar Card (for mandatory eKYC)", "code": "identity_doc"},
-      {"name": "Bank Passbook (Aadhaar-seeded account)", "code": "bank_passbook"}
+      {
+        "name": "Landholding / Ownership Record (RTC / Pahani / Khata)",
+        "code": "land_record"
+      },
+      {
+        "name": "Aadhaar Card (for mandatory eKYC)",
+        "code": "identity_doc"
+      },
+      {
+        "name": "Bank Passbook (Aadhaar-seeded account)",
+        "code": "bank_passbook"
+      }
     ],
     "source_url": "https://pmkisan.gov.in",
     "apply_url": "https://pmkisan.gov.in/RegistrationFormupdated.aspx",
-    "portal_name": "PM-KISAN Official Farmer Portal"
+    "portal_name": "PM-KISAN Official Farmer Portal",
+    "scrape_status": "live_scraped",
+    "scraped_at": "2026-12-02 10:39:51 UTC",
+    "scraped_from": "https://pmkisan.gov.in",
+    "scraped_title": "PM-Kisan Samman Nidhi",
+    "scraped_excerpt": "Department of Agriculture and Farmers Welfare Ministry of Agriculture and Farmers Welfare",
+    "scraped_highlights": [
+      "Department of Agriculture and Farmers Welfare",
+      "Ministry of Agriculture and Farmers Welfare",
+      "About Us About The Scheme SCHEME EXCLUSION Hindi Version English Version FAQ Revised FAQ Basic FAQ Additional FAQ",
+      "Other Guidelines Transfer Of Benefits Through Npci Fund Transfer Guidelines Pm Kisan Refund Mechanism Aadhar Seeding Of Database Of Beneficiaries Reimbursement Of Expenses On Block, District & State Level Launch Functions Setting Up Of Grievance Mechanism By States & Ut"
+    ]
   },
   {
     "id": "SCH004",
@@ -111,22 +246,53 @@
       "min_age": 21,
       "max_age": 70,
       "income_limit": 300000,
-      "education": ["All"],
-      "occupation": ["All"],
-      "states": ["All"],
-      "categories": ["All"],
+      "education": [
+        "All"
+      ],
+      "occupation": [
+        "All"
+      ],
+      "states": [
+        "All"
+      ],
+      "categories": [
+        "All"
+      ],
       "gender": "All"
     },
     "benefits": "Financial assistance / interest subsidy for building, purchasing, or enhancing an affordable pucca house.",
     "required_documents": [
-      {"name": "Income Certificate (EWS/LIG proof)", "code": "income_cert"},
-      {"name": "Residence / Address Proof", "code": "residence_cert"},
-      {"name": "Aadhaar Card (all family members)", "code": "identity_doc"},
-      {"name": "Bank Account Details", "code": "bank_passbook"}
+      {
+        "name": "Income Certificate (EWS/LIG proof)",
+        "code": "income_cert"
+      },
+      {
+        "name": "Residence / Address Proof",
+        "code": "residence_cert"
+      },
+      {
+        "name": "Aadhaar Card (all family members)",
+        "code": "identity_doc"
+      },
+      {
+        "name": "Bank Account Details",
+        "code": "bank_passbook"
+      }
     ],
     "source_url": "https://pmay-urban.gov.in",
     "apply_url": "https://pmay-urban.gov.in/",
-    "portal_name": "PMAY-U Official Portal"
+    "portal_name": "PMAY-U Official Portal",
+    "scrape_status": "live_scraped",
+    "scraped_at": "2026-12-02 10:39:51 UTC",
+    "scraped_from": "https://pmay-urban.gov.in",
+    "scraped_title": "PMAY (U)",
+    "scraped_excerpt": "PMAY-Urban PMAY(Urban) PMAY(Urban) HFA Guidelines List of ULB/UDA Capacity Building Tenders HFA Important Notices Clarifications and Formats Technology Sub-mission Case Study Success Story Credit Linked Subsidy Scheme Hon'ble MoS(I/C) Message on International Women's Day",
+    "scraped_highlights": [
+      "PMAY(Urban) PMAY(Urban) HFA Guidelines List of ULB/UDA Capacity Building Tenders HFA Important Notices Clarifications and Formats Technology Sub-mission Case Study Success Story Credit Linked Subsidy Scheme",
+      "Hon'ble MoS(I/C) Message on International Women's Day",
+      "Compendium - Women Empowerment through PMAY(U)",
+      "Awas Par Samvaad Awas Par Samvaad Download Certificate"
+    ]
   },
   {
     "id": "SCH005",
@@ -140,22 +306,44 @@
       "min_age": 5,
       "max_age": 70,
       "income_limit": 500000,
-      "education": ["All"],
-      "occupation": ["All"],
-      "states": ["All"],
-      "categories": ["All"],
+      "education": [
+        "All"
+      ],
+      "occupation": [
+        "All"
+      ],
+      "states": [
+        "All"
+      ],
+      "categories": [
+        "All"
+      ],
       "gender": "All",
       "min_disability_pct": 40
     },
     "benefits": "Single national e-UDID card unlocking state & central disability pensions, ADIP assistive aids, and reservations.",
     "required_documents": [
-      {"name": "Disability / Medical Certificate (if available)", "code": "disability_cert"},
-      {"name": "Aadhaar Card / Identity Proof", "code": "identity_doc"},
-      {"name": "Address / Residence Proof", "code": "residence_cert"}
+      {
+        "name": "Disability / Medical Certificate (if available)",
+        "code": "disability_cert"
+      },
+      {
+        "name": "Aadhaar Card / Identity Proof",
+        "code": "identity_doc"
+      },
+      {
+        "name": "Address / Residence Proof",
+        "code": "residence_cert"
+      }
     ],
     "source_url": "https://swavlambancard.gov.in",
     "apply_url": "https://swavlambancard.gov.in/Applyforudid",
-    "portal_name": "Swavlamban UDID Portal"
+    "portal_name": "Swavlamban UDID Portal",
+    "scrape_status": "live_scraped",
+    "scraped_at": "2026-12-02 10:39:52 UTC",
+    "scraped_from": "https://swavlambancard.gov.in",
+    "scraped_title": "UDID",
+    "scraped_excerpt": "UDID Application - Registration and Management"
   },
   {
     "id": "SCH006",
@@ -169,25 +357,64 @@
       "min_age": 18,
       "max_age": 65,
       "income_limit": 500000,
-      "education": ["All"],
-      "occupation": ["entrepreneur", "self-employed", "artisan", "business"],
-      "states": ["All"],
-      "categories": ["All"],
+      "education": [
+        "All"
+      ],
+      "occupation": [
+        "entrepreneur",
+        "self-employed",
+        "artisan",
+        "business"
+      ],
+      "states": [
+        "All"
+      ],
+      "categories": [
+        "All"
+      ],
       "gender": "All"
     },
     "benefits": "Collateral-free micro-loans under Shishu (<=₹50k), Kishore (<=₹5L), and Tarun (<=₹10L) categories.",
     "application_fields": [
-      {"field_id": "enterprise_name", "label": "Business / Enterprise Name", "placeholder": "e.g. Sri Lakshmi Tailoring Unit"},
-      {"field_id": "loan_amount_requested", "label": "Requested Loan Amount (₹)", "placeholder": "e.g. 50000"}
+      {
+        "field_id": "enterprise_name",
+        "label": "Business / Enterprise Name",
+        "placeholder": "e.g. Sri Lakshmi Tailoring Unit"
+      },
+      {
+        "field_id": "loan_amount_requested",
+        "label": "Requested Loan Amount (₹)",
+        "placeholder": "e.g. 50000"
+      }
     ],
     "required_documents": [
-      {"name": "Identity Proof (Aadhaar & PAN Card)", "code": "identity_doc"},
-      {"name": "Business Proof / Udyam Registration", "code": "business_proof"},
-      {"name": "Residence / Business Address Proof", "code": "residence_cert"}
+      {
+        "name": "Identity Proof (Aadhaar & PAN Card)",
+        "code": "identity_doc"
+      },
+      {
+        "name": "Business Proof / Udyam Registration",
+        "code": "business_proof"
+      },
+      {
+        "name": "Residence / Business Address Proof",
+        "code": "residence_cert"
+      }
     ],
     "source_url": "https://www.mudra.org.in",
     "apply_url": "https://www.jansamarth.in/business-activity-loan-pradhan-mantri-mudra-yojana",
-    "portal_name": "JanSamarth / MUDRA Portal"
+    "portal_name": "JanSamarth / MUDRA Portal",
+    "scrape_status": "live_scraped",
+    "scraped_at": "2026-12-02 10:39:53 UTC",
+    "scraped_from": "https://www.mudra.org.in",
+    "scraped_title": "Mudra - Micro Units Development & Refinance Agency Ltd.",
+    "scraped_excerpt": "About Us हमारे बारे में Vision ध्येय और उद्देश्य Genesis and Role of MUDRA उत्पत्ति और मुद्रा के भूमिका Board Of Directors निदेशक मंडल Management Team प्रबंध टीम Genesis and Role of MUDRA उत्पत्ति और मुद्रा के भूमिका",
+    "scraped_highlights": [
+      "About Us हमारे बारे में Vision ध्येय और उद्देश्य Genesis and Role of MUDRA उत्पत्ति और मुद्रा के भूमिका Board Of Directors निदेशक मंडल Management Team प्रबंध टीम",
+      "Genesis and Role of MUDRA उत्पत्ति और मुद्रा के भूमिका",
+      "Offerings प्रस्ताव Offerings प्रस्ताव MUDRA Flyer-Front मुद्रा फ्लायर-फ्रंट MUDRA Flyer-Back मुद्रा फ्लायर-बेक",
+      "MUDRA Flyer-Front मुद्रा फ्लायर-फ्रंट"
+    ]
   },
   {
     "id": "SCH007",
@@ -201,24 +428,57 @@
       "min_age": 18,
       "max_age": 85,
       "income_limit": 200000,
-      "education": ["All"],
-      "occupation": ["All"],
-      "states": ["Karnataka"],
-      "categories": ["All"],
+      "education": [
+        "All"
+      ],
+      "occupation": [
+        "All"
+      ],
+      "states": [
+        "Karnataka"
+      ],
+      "categories": [
+        "All"
+      ],
       "gender": "Female"
     },
     "benefits": "₹2,000 per month transferred directly to the beneficiary's Aadhaar-linked bank account.",
     "application_fields": [
-      {"field_id": "ration_card_no", "label": "Karnataka Ration Card Number", "placeholder": "e.g. KA-BPL-123456"},
-      {"field_id": "bank_ifsc", "label": "Aadhaar-Linked Bank IFSC Code", "placeholder": "e.g. CNRB0001234"}
+      {
+        "field_id": "ration_card_no",
+        "label": "Karnataka Ration Card Number",
+        "placeholder": "e.g. KA-BPL-123456"
+      },
+      {
+        "field_id": "bank_ifsc",
+        "label": "Aadhaar-Linked Bank IFSC Code",
+        "placeholder": "e.g. CNRB0001234"
+      }
     ],
     "required_documents": [
-      {"name": "Karnataka Ration Card (Antyodaya / BPL / APL)", "code": "residence_cert"},
-      {"name": "Aadhaar Card (Applicant & Husband)", "code": "identity_doc"},
-      {"name": "Aadhaar-Linked Bank Passbook", "code": "bank_passbook"}
+      {
+        "name": "Karnataka Ration Card (Antyodaya / BPL / APL)",
+        "code": "residence_cert"
+      },
+      {
+        "name": "Aadhaar Card (Applicant & Husband)",
+        "code": "identity_doc"
+      },
+      {
+        "name": "Aadhaar-Linked Bank Passbook",
+        "code": "bank_passbook"
+      }
     ],
     "source_url": "https://sevasindhugs.karnataka.gov.in/",
     "apply_url": "https://sevasindhugs.karnataka.gov.in/",
-    "portal_name": "Seva Sindhu Guarantee Portal (Karnataka)"
+    "portal_name": "Seva Sindhu Guarantee Portal (Karnataka)",
+    "scrape_status": "live_scraped",
+    "scraped_at": "2026-12-02 10:39:53 UTC",
+    "scraped_from": "https://sevasindhugs.karnataka.gov.in/",
+    "scraped_title": "Guarantee Schemes",
+    "scraped_excerpt": "https://sevasindhugs1.karnataka.gov.in/gl-sp/",
+    "scraped_highlights": [
+      "https://sevasindhugs1.karnataka.gov.in/gl-sp/"
+    ]
   }
 ]

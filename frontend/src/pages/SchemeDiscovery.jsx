@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { Building2, ExternalLink, ArrowRight, Filter, Search, ShieldCheck, Zap } from 'lucide-react';
-import { getAllSchemes, matchSchemes, getCurrentProfile } from '../services/api';
+import { Building2, ExternalLink, ArrowRight, Filter, Search, ShieldCheck, Zap, RefreshCw, Globe } from 'lucide-react';
+import { getAllSchemes, matchSchemes, getCurrentProfile, scrapeLiveSchemes } from '../services/api';
 
 export default function SchemeDiscovery({ onSelectScheme, onDirectApply }) {
   const [schemes, setSchemes] = useState([]);
   const [category, setCategory] = useState('');
   const [directOnly, setDirectOnly] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [scraping, setScraping] = useState(false);
+  const [scrapeMessage, setScrapeMessage] = useState('');
   const [matchedResults, setMatchedResults] = useState([]);
   const [isEvaluated, setIsEvaluated] = useState(false);
 
@@ -40,6 +42,21 @@ export default function SchemeDiscovery({ onSelectScheme, onDirectApply }) {
     }
   };
 
+  const handleScrapeLive = async () => {
+    setScraping(true);
+    setScrapeMessage('');
+    try {
+      const data = await scrapeLiveSchemes();
+      setSchemes(data.schemes || []);
+      setScrapeMessage(data.message || 'Live web scrape completed.');
+      setIsEvaluated(false);
+    } catch (err) {
+      alert("Error scraping official websites: " + err.message);
+    } finally {
+      setScraping(false);
+    }
+  };
+
   const categories = ["Education", "Agriculture", "Housing", "Disability", "Business", "Women Welfare"];
 
   return (
@@ -50,14 +67,25 @@ export default function SchemeDiscovery({ onSelectScheme, onDirectApply }) {
             Government Scheme Directory
           </h1>
           <p style={{ color: 'var(--gray-600)', fontSize: '0.95rem' }}>
-            Browse indexed official government schemes across sectors or evaluate eligibility against your profile.
+            Browse real official government schemes scraped from government portals or evaluate eligibility against your profile.
           </p>
         </div>
 
-        <button className="btn btn-primary" onClick={handleRunEligibilityCheck} disabled={loading}>
-          <ShieldCheck size={16} /> {loading ? 'Evaluating...' : 'Evaluate Eligibility Against Profile'}
-        </button>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          <button className="btn btn-secondary" onClick={handleScrapeLive} disabled={scraping || loading}>
+            <RefreshCw size={16} /> {scraping ? 'Scraping Govt Sites...' : 'Scrape Live from Govt Websites'}
+          </button>
+          <button className="btn btn-primary" onClick={handleRunEligibilityCheck} disabled={loading || scraping}>
+            <ShieldCheck size={16} /> {loading ? 'Evaluating...' : 'Evaluate Eligibility Against Profile'}
+          </button>
+        </div>
       </div>
+
+      {scrapeMessage && (
+        <div className="alert-box" style={{ background: 'var(--primary-light)', color: '#1e40af', marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
+          <Globe size={16} /> <strong>Web Scraper:</strong> {scrapeMessage}
+        </div>
+      )}
 
       {/* Category Filters */}
       <div style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 12, marginBottom: 20 }}>
@@ -103,6 +131,11 @@ export default function SchemeDiscovery({ onSelectScheme, onDirectApply }) {
                     <span className="badge badge-info">{s.category}</span>
                     {s.direct_apply && (
                       <span className="badge badge-matched"><Zap size={11} /> Direct Apply</span>
+                    )}
+                    {s.scrape_status === 'live_scraped' && (
+                      <span className="badge badge-matched" title={`Scraped from ${s.scraped_from} at ${s.scraped_at}`}>
+                        <Globe size={11} /> Live Scraped
+                      </span>
                     )}
                   </div>
                   {ruleEval && (

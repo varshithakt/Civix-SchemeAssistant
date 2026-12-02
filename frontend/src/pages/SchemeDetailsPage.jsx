@@ -102,6 +102,32 @@ export default function SchemeDetailsPage({ schemeId, onBack, onAutofill }) {
         </div>
       </div>
 
+      {/* Live Scraped Official Website Data */}
+      {(scheme.scraped_excerpt || (scheme.scraped_highlights && scheme.scraped_highlights.length > 0)) && (
+        <div className="card" style={{ borderLeft: '4px solid var(--primary)' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
+            <h3 className="card-title" style={{ margin: 0 }}>
+              Live Scraped Official Website Content
+            </h3>
+            <span className="badge badge-matched">
+              {scheme.scrape_status === 'live_scraped' ? 'Live Scraped' : scheme.scrape_status} • {scheme.scraped_at}
+            </span>
+          </div>
+          {scheme.scraped_excerpt && (
+            <p style={{ fontSize: '0.9rem', color: 'var(--gray-700)', marginBottom: 10 }}>
+              {scheme.scraped_excerpt}
+            </p>
+          )}
+          {scheme.scraped_highlights && scheme.scraped_highlights.length > 0 && (
+            <ul style={{ paddingLeft: 20, fontSize: '0.85rem', color: 'var(--gray-600)', margin: 0 }}>
+              {scheme.scraped_highlights.map((item, idx) => (
+                <li key={idx} style={{ marginBottom: 4 }}>{item}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+
       {/* Government Language Simplification Module */}
       <div className="card">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>

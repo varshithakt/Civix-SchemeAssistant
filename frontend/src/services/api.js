@@ -32,6 +32,11 @@ export const getAllSchemes = async (category = null) => {
   return res.data;
 };
 
+export const scrapeLiveSchemes = async () => {
+  const res = await axios.post(`${API_BASE}/schemes/scrape`);
+  return res.data;
+};
+
 export const getSchemeDetail = async (schemeId) => {
   const res = await axios.get(`${API_BASE}/schemes/${schemeId}`);
   return res.data;
