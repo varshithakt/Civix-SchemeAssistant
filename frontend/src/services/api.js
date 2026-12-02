@@ -47,8 +47,8 @@ export const getCurrentProfile = async () => {
   return res.data;
 };
 
-export const updateProfile = async (profileData) => {
-  const res = await axios.post(`${API_BASE}/profile/update`, profileData);
+export const updateProfile = async (profileData, merge = false) => {
+  const res = await axios.post(`${API_BASE}/profile/update`, { ...profileData, merge });
   return res.data;
 };
 
@@ -63,5 +63,30 @@ export const askChatbot = async (message, userProfile = null, selectedSchemeId =
     user_profile: userProfile,
     selected_scheme_id: selectedSchemeId
   });
+  return res.data;
+};
+
+export const listApplications = async () => {
+  const res = await axios.get(`${API_BASE}/applications/`);
+  return res.data;
+};
+
+export const getApplicationDetail = async (appId) => {
+  const res = await axios.get(`${API_BASE}/applications/${appId}`);
+  return res.data;
+};
+
+export const submitDirectApplication = async (payload) => {
+  const res = await axios.post(`${API_BASE}/applications/apply`, payload);
+  return res.data;
+};
+
+export const advanceApplicationProgress = async (appId) => {
+  const res = await axios.post(`${API_BASE}/applications/${appId}/advance`);
+  return res.data;
+};
+
+export const deleteApplication = async (appId) => {
+  const res = await axios.delete(`${API_BASE}/applications/${appId}`);
   return res.data;
 };

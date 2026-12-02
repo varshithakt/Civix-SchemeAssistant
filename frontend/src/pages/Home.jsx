@@ -189,7 +189,12 @@ export default function Home({ onSelectScheme, onNavigateToProfile, onNavigateTo
                 <div key={idx} className="card" style={{ margin: 0, borderLeft: isEligible ? '4px solid var(--success)' : '4px solid var(--warning)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 10 }}>
                     <div>
-                      <span className="badge badge-info" style={{ marginBottom: 6 }}>{s.category}</span>
+                      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 6 }}>
+                        <span className="badge badge-info">{s.category}</span>
+                        {s.direct_apply && (
+                          <span className="badge badge-matched">⚡ Direct Apply</span>
+                        )}
+                      </div>
                       <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--gray-900)' }}>{s.name}</h3>
                     </div>
                     <div>
@@ -209,13 +214,24 @@ export default function Home({ onSelectScheme, onNavigateToProfile, onNavigateTo
                     {s.simplified_description || s.description}
                   </p>
 
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 14, paddingTop: 12, borderTop: '1px solid var(--gray-200)' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 14, paddingTop: 12, borderTop: '1px solid var(--gray-200)', flexWrap: 'wrap', gap: 8 }}>
                     <div style={{ fontSize: '0.8rem', color: 'var(--gray-600)' }}>
                       Semantic Similarity Match: <strong>{(item.semantic_similarity * 100).toFixed(0)}%</strong>
                     </div>
-                    <button className="btn btn-secondary" onClick={() => onSelectScheme(s.id)}>
-                      View Detailed Eligibility Breakdown <ArrowRight size={14} />
-                    </button>
+                    <div style={{ display: 'flex', gap: 8 }}>
+                      <a
+                        href={s.apply_url || s.source_url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="btn btn-primary"
+                        style={{ padding: '6px 12px', fontSize: '0.82rem', textDecoration: 'none' }}
+                      >
+                        Apply on Official Site ↗
+                      </a>
+                      <button className="btn btn-secondary" onClick={() => onSelectScheme(s.id)}>
+                        Eligibility Breakdown <ArrowRight size={14} />
+                      </button>
+                    </div>
                   </div>
                 </div>
               );

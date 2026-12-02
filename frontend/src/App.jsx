@@ -6,11 +6,13 @@ import UserProfilePage from './pages/UserProfilePage';
 import SchemeDiscovery from './pages/SchemeDiscovery';
 import SchemeDetailsPage from './pages/SchemeDetailsPage';
 import FormAutofillPage from './pages/FormAutofillPage';
+import ApplicationsPage from './pages/ApplicationsPage';
 import SchemeChatbotPage from './pages/SchemeChatbotPage';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
   const [selectedSchemeId, setSelectedSchemeId] = useState(null);
+  const [draftApplication, setDraftApplication] = useState(null);
 
   const handleSelectScheme = (schemeId) => {
     setSelectedSchemeId(schemeId);
@@ -18,7 +20,14 @@ export default function App() {
   };
 
   const handleAutofill = (schemeId) => {
+    setDraftApplication(null);
     setSelectedSchemeId(schemeId);
+    setActiveTab('autofill');
+  };
+
+  const handleResumeApplication = (app) => {
+    setDraftApplication(app);
+    setSelectedSchemeId(app.scheme_id);
     setActiveTab('autofill');
   };
 
@@ -44,7 +53,7 @@ export default function App() {
         )}
 
         {activeTab === 'schemes' && (
-          <SchemeDiscovery onSelectScheme={handleSelectScheme} />
+          <SchemeDiscovery onSelectScheme={handleSelectScheme} onDirectApply={handleAutofill} />
         )}
 
         {activeTab === 'detail' && (
@@ -58,7 +67,16 @@ export default function App() {
         {activeTab === 'autofill' && (
           <FormAutofillPage
             schemeId={selectedSchemeId}
+            draftApplication={draftApplication}
             onBack={() => setActiveTab('detail')}
+            onApplicationSaved={() => setActiveTab('applications')}
+          />
+        )}
+
+        {activeTab === 'applications' && (
+          <ApplicationsPage
+            onResumeApplication={handleResumeApplication}
+            onBrowseSchemes={() => setActiveTab('schemes')}
           />
         )}
 

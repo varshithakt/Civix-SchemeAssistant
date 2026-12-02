@@ -9,6 +9,7 @@ from api.documents import router as docs_router
 from api.schemes import router as schemes_router
 from api.profile import router as profile_router
 from api.chat import router as chat_router
+from api.applications import router as applications_router
 
 app = FastAPI(
     title="NLP-Based Government Scheme Eligibility & Application Assistant API",
@@ -31,6 +32,7 @@ app.include_router(docs_router)
 app.include_router(schemes_router)
 app.include_router(profile_router)
 app.include_router(chat_router)
+app.include_router(applications_router)
 
 
 @app.on_event("startup")

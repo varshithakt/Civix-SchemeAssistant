@@ -1,6 +1,7 @@
 from typing import Dict, Any, Optional
 from fastapi import APIRouter
 from pydantic import BaseModel
+from database.db import db_repo
 
 router = APIRouter(prefix="/api/profile", tags=["User Profile"])
 
@@ -20,17 +21,18 @@ ACTIVE_USER_PROFILE: Dict[str, Any] = {
 }
 
 class ProfileUpdateRequest(BaseModel):
-    name: Optional[str] = "Applicant"
-    age: Optional[Any] = "unknown"
-    annual_income: Optional[Any] = "unknown"
-    income_type: Optional[str] = "unknown"
-    education: Optional[str] = "unknown"
-    state: Optional[str] = "unknown"
-    district: Optional[str] = "unknown"
-    occupation: Optional[str] = "unknown"
-    category: Optional[str] = "unknown"
-    gender: Optional[str] = "unknown"
-    disability_pct: Optional[Any] = "unknown"
+    name: Optional[str] = None
+    age: Optional[Any] = None
+    annual_income: Optional[Any] = None
+    income_type: Optional[str] = None
+    education: Optional[str] = None
+    state: Optional[str] = None
+    district: Optional[str] = None
+    occupation: Optional[str] = None
+    category: Optional[str] = None
+    gender: Optional[str] = None
+    disability_pct: Optional[Any] = None
+    merge: Optional[bool] = False
 
 class AutofillRequest(BaseModel):
     scheme_id: str
@@ -44,11 +46,14 @@ def get_current_profile():
 @router.post("/update")
 def update_profile(req: ProfileUpdateRequest):
     global ACTIVE_USER_PROFILE
-    updated = req.dict()
+    updated = req.dict(exclude={"merge"})
     for key, val in updated.items():
-        if val is not None:
-            ACTIVE_USER_PROFILE[key] = val
-            
+        if val is None:
+            continue
+        if req.merge and val == "unknown":
+            continue
+        ACTIVE_USER_PROFILE[key] = val
+
     return {
         "message": "User profile updated successfully",
         "profile": ACTIVE_USER_PROFILE
@@ -74,8 +79,21 @@ def generate_autofill_form(req: AutofillRequest):
         {"field_id": "gender", "label": "Gender", "value": str(p.get("gender", "")), "status": "extracted" if p.get("gender") != "unknown" else "missing"}
     ]
 
+    scheme = db_repo.get_by_id(req.scheme_id)
+    extra_fields = []
+    if scheme and scheme.get("application_fields"):
+        for ef in scheme["application_fields"]:
+            extra_fields.append({
+                "field_id": ef["field_id"],
+                "label": ef["label"],
+                "value": "",
+                "placeholder": ef.get("placeholder", ""),
+                "status": "scheme_specific"
+            })
+
     return {
         "scheme_id": req.scheme_id,
-        "form_fields": form_fields,
-        "disclaimer": "This is a pre-filled preview generated from your confirmed profile. Please verify all details before official submission on the official portal."
+        "direct_apply": bool(scheme.get("direct_apply", False)) if scheme else False,
+        "form_fields": form_fields + extra_fields,
+        "disclaimer": "This is a pre-filled preview generated from your confirmed profile. Please verify all details before saving or submitting."
     }

@@ -35,3 +35,12 @@ def test_full_profile_extraction():
     assert prof["annual_income"] == 180000
     assert prof["education"] == "engineering"
     assert prof["state"] == "Karnataka"
+
+
+def test_no_false_positives_on_marksheet_numbers():
+    text = "Board of Secondary Education Marks Card Year 2022 Pin 560001 Student School Result Passed"
+    prof = extract_user_profile(text)
+    assert prof["annual_income"] == "unknown"
+    assert prof["category"] == "unknown"
+    assert prof["education"] == "school"
+    assert prof["state"] == "unknown"

@@ -6,7 +6,8 @@ import {
   User, 
   CheckSquare, 
   MessageSquare, 
-  Upload 
+  Upload,
+  ClipboardList
 } from 'lucide-react';
 
 export default function Navbar({ activeTab, setActiveTab }) {
@@ -16,6 +17,7 @@ export default function Navbar({ activeTab, setActiveTab }) {
     { id: 'profile', label: 'User Profile', icon: User },
     { id: 'schemes', label: 'Scheme Directory', icon: Building2 },
     { id: 'autofill', label: 'Form Auto-Fill', icon: CheckSquare },
+    { id: 'applications', label: 'My Applications', icon: ClipboardList },
     { id: 'chat', label: 'Scheme Assistant', icon: MessageSquare },
   ];
 

@@ -1,63 +1,83 @@
 [
   {
     "id": "SCH001",
-    "name": "Post-Matric Scholarship for Higher Education",
+    "name": "Post-Matric Scholarship Scheme (National Scholarship Portal)",
     "category": "Education",
-    "description": "Financial assistance provided to students belonging to economically weaker sections pursuing post-secondary or undergraduate technical and general higher education courses across India.",
-    "simplified_description": "You can get financial support for your college tuition if you are an undergraduate student with family income under ₹2.5 lakh.",
+    "direct_apply": true,
+    "ministry": "Ministry of Social Justice & Empowerment / Ministry of Education, Govt. of India",
+    "description": "Centrally sponsored Post-Matric Scholarship processed via the National Scholarship Portal (NSP) for students pursuing post-matriculation or post-secondary courses (Class 11 up to PhD) in recognized institutions across India.",
+    "simplified_description": "College and post-10th students from families earning up to ₹2.5 lakh/year can get tuition fee reimbursement and maintenance allowance through the official National Scholarship Portal (NSP).",
+    "eligibility": {
+      "min_age": 16,
+      "max_age": 30,
+      "income_limit": 250000,
+      "education": ["undergraduate", "engineering", "diploma", "higher secondary", "postgraduate"],
+      "occupation": ["student"],
+      "states": ["All"],
+      "categories": ["SC", "ST", "OBC", "EBC", "Minority", "EWS"],
+      "gender": "All"
+    },
+    "benefits": "Compulsory non-refundable tuition fees reimbursement plus annual academic/maintenance allowance directly to Aadhaar-seeded bank account.",
+    "application_fields": [
+      {"field_id": "institution_name", "label": "College / Institution Name", "placeholder": "e.g. RV College of Engineering"},
+      {"field_id": "roll_number", "label": "NSP OTR / Student Enrollment No.", "placeholder": "e.g. OTR2026KA00123"}
+    ],
+    "required_documents": [
+      {"name": "Income Certificate", "code": "income_cert"},
+      {"name": "Caste / Community Certificate", "code": "caste_cert"},
+      {"name": "Bonafide Student Certificate / College ID", "code": "college_id"},
+      {"name": "Previous Year Marks Card", "code": "marks_card"},
+      {"name": "Aadhaar Card (for NSP OTR)", "code": "identity_doc"}
+    ],
+    "source_url": "https://scholarships.gov.in",
+    "apply_url": "https://scholarships.gov.in/Students",
+    "portal_name": "National Scholarship Portal (NSP)"
+  },
+  {
+    "id": "SCH002",
+    "name": "Karnataka State Post-Matric Scholarship (SSP)",
+    "category": "Education",
+    "direct_apply": true,
+    "ministry": "Department of Social Welfare / Backward Classes / Minorities, Govt. of Karnataka",
+    "description": "State-level post-matric scholarship administered through Karnataka's State Scholarship Portal (SSP) for permanent residents of Karnataka pursuing diploma, engineering, medical, degree, or postgraduate courses.",
+    "simplified_description": "Karnataka students studying post-10th, engineering, or degree courses with family income under ₹2.5 lakh/year can apply on Karnataka SSP for fee reimbursement and Vidyasiri stipend.",
     "eligibility": {
       "min_age": 16,
       "max_age": 28,
       "income_limit": 250000,
-      "education": ["undergraduate", "engineering", "diploma", "higher secondary"],
-      "occupation": ["student"],
-      "states": ["All"],
-      "categories": ["OBC", "SC", "ST", "EWS", "General"],
-      "gender": "All"
-    },
-    "benefits": "Full coverage of maintenance allowance and non-refundable tuition fees up to ₹50,000 annually.",
-    "required_documents": [
-      {"name": "Income Certificate", "code": "income_cert"},
-      {"name": "College ID / Enrollment Proof", "code": "college_id"},
-      {"name": "Marks Card / Academic Transcript", "code": "marks_card"},
-      {"name": "Aadhaar Card", "code": "identity_doc"}
-    ],
-    "source_url": "https://scholarships.gov.in"
-  },
-  {
-    "id": "SCH002",
-    "name": "Karnataka State Post-Matric Merit Scholarship",
-    "category": "Education",
-    "description": "State-specific merit-cum-means scholarship for meritorious students pursuing engineering, medical, or degree courses in recognized institutions within Karnataka.",
-    "simplified_description": "If you live in Karnataka, study engineering or degree courses, and your family earns less than ₹2.0 lakh, you get a yearly stipend.",
-    "eligibility": {
-      "min_age": 17,
-      "max_age": 26,
-      "income_limit": 200000,
-      "education": ["engineering", "degree", "undergraduate", "postgraduate"],
+      "education": ["engineering", "degree", "undergraduate", "postgraduate", "diploma"],
       "occupation": ["student"],
       "states": ["Karnataka"],
-      "categories": ["General", "OBC", "SC", "ST", "Minority"],
+      "categories": ["SC", "ST", "OBC", "Minority", "General"],
       "gender": "All"
     },
-    "benefits": "Stipend of ₹25,000 per year plus fee reimbursement.",
-    "required_documents": [
-      {"name": "Income Certificate", "code": "income_cert"},
-      {"name": "Karnataka Domicile / Residence Certificate", "code": "residence_cert"},
-      {"name": "College ID", "code": "college_id"},
-      {"name": "SSLC / Marks Card", "code": "marks_card"}
+    "benefits": "Tuition fee reimbursement and maintenance/hostel allowance (Vidyasiri) via Direct Benefit Transfer (DBT).",
+    "application_fields": [
+      {"field_id": "institution_name", "label": "Karnataka Institution Name", "placeholder": "e.g. BMS College of Engineering"},
+      {"field_id": "ssp_id", "label": "SSP Student ID", "placeholder": "e.g. SSP2026123456"}
     ],
-    "source_url": "https://ssp.postmatric.karnataka.gov.in"
+    "required_documents": [
+      {"name": "Valid Income & Caste Certificate (RD Number)", "code": "income_cert"},
+      {"name": "Karnataka Domicile / Residence Certificate", "code": "residence_cert"},
+      {"name": "College ID / Admission Receipt", "code": "college_id"},
+      {"name": "SSLC / Previous Marks Card", "code": "marks_card"},
+      {"name": "Aadhaar Card", "code": "identity_doc"}
+    ],
+    "source_url": "https://ssp.postmatric.karnataka.gov.in",
+    "apply_url": "https://ssp.postmatric.karnataka.gov.in/",
+    "portal_name": "Karnataka State Scholarship Portal (SSP)"
   },
   {
     "id": "SCH003",
-    "name": "PM Kisan Samman Nidhi Yojana",
+    "name": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
     "category": "Agriculture",
-    "description": "Central sector scheme providing income support to all landholding farmer families across the country to enable them to procure agricultural inputs.",
-    "simplified_description": "Land-owning farmers get ₹6,000 every year directly in their bank accounts in three equal installments.",
+    "direct_apply": true,
+    "ministry": "Ministry of Agriculture & Farmers Welfare, Govt. of India",
+    "description": "Central Sector Scheme providing supplemental financial income support of ₹6,000 per annum to all landholding farmer families across India (subject to exclusion criteria such as income-tax payers and institutional landholders).",
+    "simplified_description": "Land-owning farmer families receive ₹6,000 per year directly in their bank account in three equal ₹2,000 installments after Aadhaar eKYC.",
     "eligibility": {
       "min_age": 18,
-      "max_age": 75,
+      "max_age": 80,
       "income_limit": 300000,
       "education": ["All"],
       "occupation": ["farmer", "agriculture"],
@@ -65,20 +85,28 @@
       "categories": ["All"],
       "gender": "All"
     },
-    "benefits": "Direct bank transfer of ₹6,000 per year in 3 tranches of ₹2,000.",
-    "required_documents": [
-      {"name": "Landholding / Ownership Document (RTC/Pahani)", "code": "land_record"},
-      {"name": "Aadhaar Card", "code": "identity_doc"},
-      {"name": "Bank Passbook", "code": "bank_passbook"}
+    "benefits": "₹6,000 per year transferred directly in 3 installments of ₹2,000 every 4 months.",
+    "application_fields": [
+      {"field_id": "land_survey_no", "label": "Land Survey / RTC Khata No.", "placeholder": "e.g. Survey No. 42/2"},
+      {"field_id": "bank_ifsc", "label": "Aadhaar-Seeded Bank IFSC Code", "placeholder": "e.g. SBIN0001234"}
     ],
-    "source_url": "https://pmkisan.gov.in"
+    "required_documents": [
+      {"name": "Landholding / Ownership Record (RTC / Pahani / Khata)", "code": "land_record"},
+      {"name": "Aadhaar Card (for mandatory eKYC)", "code": "identity_doc"},
+      {"name": "Bank Passbook (Aadhaar-seeded account)", "code": "bank_passbook"}
+    ],
+    "source_url": "https://pmkisan.gov.in",
+    "apply_url": "https://pmkisan.gov.in/RegistrationFormupdated.aspx",
+    "portal_name": "PM-KISAN Official Farmer Portal"
   },
   {
     "id": "SCH004",
-    "name": "Pradhan Mantri Awas Yojana (Urban / Gramin)",
+    "name": "Pradhan Mantri Awas Yojana – Urban (PMAY-U 2.0)",
     "category": "Housing",
-    "description": "Housing scheme aimed at providing pucca houses with basic amenities to homeless families and households living in kutcha or dilapidated houses.",
-    "simplified_description": "Get financial help to build or buy a home if your household income is under ₹3.0 lakh and you do not own a pucca house.",
+    "direct_apply": false,
+    "ministry": "Ministry of Housing and Urban Affairs, Govt. of India",
+    "description": "Flagship urban housing mission providing central financial assistance and interest subsidy to eligible urban EWS/LIG/MIG families who do not own a pucca house anywhere in India.",
+    "simplified_description": "Urban families without a pucca house (EWS income up to ₹3 lakh or LIG up to ₹6 lakh) can apply for housing construction/purchase assistance.",
     "eligibility": {
       "min_age": 21,
       "max_age": 70,
@@ -89,25 +117,29 @@
       "categories": ["All"],
       "gender": "All"
     },
-    "benefits": "Interest subsidy of up to ₹2.67 lakh on home loans.",
+    "benefits": "Financial assistance / interest subsidy for building, purchasing, or enhancing an affordable pucca house.",
     "required_documents": [
-      {"name": "Income Certificate", "code": "income_cert"},
-      {"name": "Residence Certificate", "code": "residence_cert"},
-      {"name": "Aadhaar Card", "code": "identity_doc"},
+      {"name": "Income Certificate (EWS/LIG proof)", "code": "income_cert"},
+      {"name": "Residence / Address Proof", "code": "residence_cert"},
+      {"name": "Aadhaar Card (all family members)", "code": "identity_doc"},
       {"name": "Bank Account Details", "code": "bank_passbook"}
     ],
-    "source_url": "https://pmaymis.gov.in"
+    "source_url": "https://pmay-urban.gov.in",
+    "apply_url": "https://pmay-urban.gov.in/",
+    "portal_name": "PMAY-U Official Portal"
   },
   {
     "id": "SCH005",
-    "name": "Deendayal Disability Rehabilitation Scheme (DDRS)",
+    "name": "Unique Disability ID (UDID) – Swavlamban Card",
     "category": "Disability",
-    "description": "Financial assistance to voluntary organizations and individuals with benchmark disabilities for education, vocational training, and assistive equipment.",
-    "simplified_description": "Support for persons with disabilities (40%+ benchmark) for education, skill training, and equipment aid.",
+    "direct_apply": false,
+    "ministry": "Department of Empowerment of Persons with Disabilities, Govt. of India",
+    "description": "National database and Unique Disability Identity Card (UDID) for Persons with Disabilities under the RPwD Act, 2016 (21 recognized disabilities, 40%+ benchmark disability for full benefits).",
+    "simplified_description": "Persons with 40% or more benchmark disability can apply online for a national UDID card to access pensions, assistive devices, and education/job benefits.",
     "eligibility": {
       "min_age": 5,
-      "max_age": 60,
-      "income_limit": 350000,
+      "max_age": 70,
+      "income_limit": 500000,
       "education": ["All"],
       "occupation": ["All"],
       "states": ["All"],
@@ -115,20 +147,24 @@
       "gender": "All",
       "min_disability_pct": 40
     },
-    "benefits": "Free assistive appliances, vocational training stipend, and educational grants.",
+    "benefits": "Single national e-UDID card unlocking state & central disability pensions, ADIP assistive aids, and reservations.",
     "required_documents": [
-      {"name": "Disability Certificate (UDID Card)", "code": "disability_cert"},
-      {"name": "Income Certificate", "code": "income_cert"},
-      {"name": "Aadhaar Card", "code": "identity_doc"}
+      {"name": "Disability / Medical Certificate (if available)", "code": "disability_cert"},
+      {"name": "Aadhaar Card / Identity Proof", "code": "identity_doc"},
+      {"name": "Address / Residence Proof", "code": "residence_cert"}
     ],
-    "source_url": "https://disabilityaffairs.gov.in"
+    "source_url": "https://swavlambancard.gov.in",
+    "apply_url": "https://swavlambancard.gov.in/Applyforudid",
+    "portal_name": "Swavlamban UDID Portal"
   },
   {
     "id": "SCH006",
-    "name": "Pradhan Mantri Mudra Yojana (Shishu & Kishor Loan)",
+    "name": "Pradhan Mantri MUDRA Yojana (PMMY)",
     "category": "Business",
-    "description": "Provides collateral-free micro-loans to non-corporate, non-farm small/micro enterprises for setting up small businesses or purchasing equipment.",
-    "simplified_description": "Get collateral-free loans up to ₹5 lakh to start or expand a small business, shop, or service enterprise.",
+    "direct_apply": true,
+    "ministry": "Ministry of Finance, Govt. of India",
+    "description": "Provides collateral-free institutional micro-enterprise loans (Shishu up to ₹50,000; Kishore ₹50,001–₹5 lakh; Tarun ₹5–₹10 lakh) to non-corporate, non-farm small/micro enterprises via the official JanSamarth portal.",
+    "simplified_description": "Small business owners, shopkeepers, and entrepreneurs can get collateral-free loans from ₹50,000 to ₹10 lakh through banks via the JanSamarth portal.",
     "eligibility": {
       "min_age": 18,
       "max_age": 65,
@@ -139,23 +175,31 @@
       "categories": ["All"],
       "gender": "All"
     },
-    "benefits": "Collateral-free micro loans from ₹50,000 up to ₹5,000,000 at affordable interest rates.",
-    "required_documents": [
-      {"name": "Identity Document (Aadhaar/PAN)", "code": "identity_doc"},
-      {"name": "Proof of Business / Project Proposal", "code": "business_proof"},
-      {"name": "Residence Certificate", "code": "residence_cert"}
+    "benefits": "Collateral-free micro-loans under Shishu (<=₹50k), Kishore (<=₹5L), and Tarun (<=₹10L) categories.",
+    "application_fields": [
+      {"field_id": "enterprise_name", "label": "Business / Enterprise Name", "placeholder": "e.g. Sri Lakshmi Tailoring Unit"},
+      {"field_id": "loan_amount_requested", "label": "Requested Loan Amount (₹)", "placeholder": "e.g. 50000"}
     ],
-    "source_url": "https://www.mudra.org.in"
+    "required_documents": [
+      {"name": "Identity Proof (Aadhaar & PAN Card)", "code": "identity_doc"},
+      {"name": "Business Proof / Udyam Registration", "code": "business_proof"},
+      {"name": "Residence / Business Address Proof", "code": "residence_cert"}
+    ],
+    "source_url": "https://www.mudra.org.in",
+    "apply_url": "https://www.jansamarth.in/business-activity-loan-pradhan-mantri-mudra-yojana",
+    "portal_name": "JanSamarth / MUDRA Portal"
   },
   {
     "id": "SCH007",
-    "name": "Karnataka Gruha Lakshmi Scheme",
+    "name": "Gruha Lakshmi Scheme (Government of Karnataka)",
     "category": "Women Welfare",
-    "description": "Financial assistance program for female heads of households in Karnataka providing monthly financial aid to empower women.",
-    "simplified_description": "Women who are designated heads of their households in Karnataka get ₹2,000 every month directly deposited into their bank accounts.",
+    "direct_apply": true,
+    "ministry": "Department of Women and Child Development, Govt. of Karnataka",
+    "description": "Flagship guarantee scheme of the Government of Karnataka providing ₹2,000 monthly financial assistance to women designated as heads of households on Antyodaya, BPL, or APL Ration Cards.",
+    "simplified_description": "Women who are listed as the head of their family on a Karnataka Ration Card (and not income-tax/GST payers) receive ₹2,000 every month via DBT.",
     "eligibility": {
       "min_age": 18,
-      "max_age": 80,
+      "max_age": 85,
       "income_limit": 200000,
       "education": ["All"],
       "occupation": ["All"],
@@ -163,36 +207,18 @@
       "categories": ["All"],
       "gender": "Female"
     },
-    "benefits": "Monthly financial aid of ₹2,000 transferred via Direct Benefit Transfer.",
-    "required_documents": [
-      {"name": "Karnataka Residence Certificate / Ration Card", "code": "residence_cert"},
-      {"name": "Aadhaar Card", "code": "identity_doc"},
-      {"name": "Bank Passbook", "code": "bank_passbook"}
+    "benefits": "₹2,000 per month transferred directly to the beneficiary's Aadhaar-linked bank account.",
+    "application_fields": [
+      {"field_id": "ration_card_no", "label": "Karnataka Ration Card Number", "placeholder": "e.g. KA-BPL-123456"},
+      {"field_id": "bank_ifsc", "label": "Aadhaar-Linked Bank IFSC Code", "placeholder": "e.g. CNRB0001234"}
     ],
-    "source_url": "https://sevasindhu.karnataka.gov.in"
-  },
-  {
-    "id": "SCH008",
-    "name": "National Means-cum-Merit Scholarship (NMMS)",
-    "category": "Education",
-    "description": "Central scheme awarded to meritorious students of economically weaker sections to arrest drop-outs at Class 8 and encourage higher secondary studies.",
-    "simplified_description": "School students in Class 9 to 12 receive ₹12,000 per year if family income is below ₹3.5 lakh and they pass the selection test.",
-    "eligibility": {
-      "min_age": 13,
-      "max_age": 18,
-      "income_limit": 350000,
-      "education": ["school", "secondary"],
-      "occupation": ["student"],
-      "states": ["All"],
-      "categories": ["All"],
-      "gender": "All"
-    },
-    "benefits": "₹12,000 per annum (₹1,000 per month) for classes 9 through 12.",
     "required_documents": [
-      {"name": "Income Certificate", "code": "income_cert"},
-      {"name": "Class 7 / 8 Marks Card", "code": "marks_card"},
-      {"name": "Caste Certificate (if applicable)", "code": "caste_cert"}
+      {"name": "Karnataka Ration Card (Antyodaya / BPL / APL)", "code": "residence_cert"},
+      {"name": "Aadhaar Card (Applicant & Husband)", "code": "identity_doc"},
+      {"name": "Aadhaar-Linked Bank Passbook", "code": "bank_passbook"}
     ],
-    "source_url": "https://scholarships.gov.in"
+    "source_url": "https://sevasindhugs.karnataka.gov.in/",
+    "apply_url": "https://sevasindhugs.karnataka.gov.in/",
+    "portal_name": "Seva Sindhu Guarantee Portal (Karnataka)"
   }
 ]

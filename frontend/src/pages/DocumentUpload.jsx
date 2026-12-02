@@ -35,14 +35,15 @@ export default function DocumentUpload({ onNavigateToProfile }) {
       setDocuments(prev => [...prev, res.document]);
       setContradictions(res.contradiction_alerts || []);
       
-      // Update global user profile with newly extracted document entities
+      // Merge newly extracted document entities into global user profile
       if (res.document?.extracted_profile) {
-        await updateProfile(res.document.extracted_profile);
+        await updateProfile(res.document.extracted_profile, true);
       }
     } catch (err) {
       alert("Error uploading document: " + (err.response?.data?.detail || err.message));
     } finally {
       setUploading(false);
+      e.target.value = '';
     }
   };
 
@@ -60,7 +61,7 @@ export default function DocumentUpload({ onNavigateToProfile }) {
       setContradictions(res.contradiction_alerts || []);
       
       if (res.document?.extracted_profile) {
-        await updateProfile(res.document.extracted_profile);
+        await updateProfile(res.document.extracted_profile, true);
       }
       setTextInputDoc('');
     } catch (err) {
@@ -182,14 +183,24 @@ export default function DocumentUpload({ onNavigateToProfile }) {
                       <div style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--gray-900)' }}>
                         {doc.file_name}
                       </div>
-                      <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginTop: 4 }}>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center', marginTop: 4 }}>
                         <span className="badge badge-info" style={{ fontSize: '0.75rem' }}>
                           Detected: {doc.document_type}
                         </span>
-                        <span className="badge badge-matched" style={{ fontSize: '0.75rem' }}>
+                        <span className={`badge ${doc.confidence >= 50 ? 'badge-matched' : 'badge-unknown'}`} style={{ fontSize: '0.75rem' }}>
                           Confidence: {doc.confidence}%
                         </span>
+                        {doc.ocr_method && (
+                          <span className="badge" style={{ fontSize: '0.7rem', background: 'var(--gray-200)', color: 'var(--gray-700)' }}>
+                            OCR: {doc.ocr_method}
+                          </span>
+                        )}
                       </div>
+                      {doc.secondary_types && doc.secondary_types.length > 0 && (
+                        <div style={{ fontSize: '0.75rem', color: 'var(--gray-600)', marginTop: 4 }}>
+                          Also matched: {doc.secondary_types.join(', ')}
+                        </div>
+                      )}
                     </div>
                     <button
                       className="btn btn-secondary"
@@ -203,7 +214,12 @@ export default function DocumentUpload({ onNavigateToProfile }) {
                   {/* Extracted Profile Snippet */}
                   {doc.extracted_profile && (
                     <div style={{ marginTop: 10, fontSize: '0.8rem', color: 'var(--gray-600)', background: '#ffffff', padding: 8, borderRadius: 6 }}>
-                      Extracted: Income = {doc.extracted_profile.annual_income !== 'unknown' ? `₹${Number(doc.extracted_profile.annual_income).toLocaleString()}` : 'N/A'} | State = {doc.extracted_profile.state} | Edu = {doc.extracted_profile.education}
+                      Extracted: Income = {doc.extracted_profile.annual_income !== 'unknown' ? `₹${Number(doc.extracted_profile.annual_income).toLocaleString()}` : 'N/A'} | State = {doc.extracted_profile.state} | Edu = {doc.extracted_profile.education} | Category = {doc.extracted_profile.category}
+                    </div>
+                  )}
+                  {doc.ocr_error && !doc.raw_text && (
+                    <div style={{ marginTop: 6, fontSize: '0.75rem', color: 'var(--danger)' }}>
+                      OCR note: {doc.ocr_error}
                     </div>
                   )}
                 </div>

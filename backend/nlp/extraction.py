@@ -33,12 +33,15 @@ def extract_user_profile(text: str) -> Dict[str, Any]:
     age_match = re.search(r'\b(\d{1,2})\s*(?:-| )?(?:year|yrs?|yo|years old)\b', lowered)
     if not age_match:
         age_match = re.search(r'\bage\s*[:\-\=]?\s*(\d{1,2})\b', lowered)
-        
+
     if age_match:
         profile["age"] = int(age_match.group(1))
     else:
-        # Check DOB format e.g. 12/05/2004 or 2004
-        dob_match = re.search(r'\b(?:dob|date of birth)\s*[:\-\=]?\s*(\d{2}[\/\.-]\d{2}[\/\.-]\d{4}|\d{4})\b', lowered)
+        # Check DOB format e.g. 12/05/2004, 12-05-2004, or 2004
+        dob_match = re.search(
+            r'\b(?:dob|d\.o\.b|date of birth|born)\s*[:\-\=]?\s*(\d{1,2}[\/\.-]\d{1,2}[\/\.-]\d{4}|\d{4})\b',
+            lowered
+        )
         if dob_match:
             year_match = re.search(r'(19\d\d|20\d\d)', dob_match.group(1))
             if year_match:
@@ -59,10 +62,10 @@ def extract_user_profile(text: str) -> Dict[str, Any]:
     profile["state"] = state_val if state_val else "unknown"
 
     # Common District Extraction
-    district_patterns = ["bengaluru", "bangalore", "mysuru", "mysore", "pune", "mumbai", "chennai", "hyderabad", "delhi"]
+    district_patterns = ["bengaluru", "bangalore", "mysuru", "mysore", "pune", "mumbai", "chennai", "hyderabad", "delhi", "mangaluru", "hubballi", "belagavi"]
     found_district = None
     for d in district_patterns:
-        if d in lowered:
+        if re.search(rf'\b{re.escape(d)}\b', lowered):
             found_district = d.title()
             break
     profile["district"] = found_district if found_district else "unknown"
@@ -76,19 +79,19 @@ def extract_user_profile(text: str) -> Dict[str, Any]:
     profile["category"] = cat_val
 
     # 6. Occupation Extraction
-    if any(w in lowered for w in ["student", "studying", "college", "undergraduate", "engineering", "school"]):
+    if any(re.search(rf'\b{w}\b', lowered) for w in ["student", "studying", "college", "undergraduate", "engineering", "school", "sslc", "puc"]):
         profile["occupation"] = "student"
-    elif any(w in lowered for w in ["farmer", "agriculture", "farming", "landholding"]):
+    elif any(re.search(rf'\b{w}\b', lowered) for w in ["farmer", "agriculture", "farming", "landholding"]):
         profile["occupation"] = "farmer"
-    elif any(w in lowered for w in ["business", "shopkeeper", "artisan", "self-employed", "entrepreneur"]):
+    elif any(re.search(rf'\b{w}\b', lowered) for w in ["business", "shopkeeper", "artisan", "self-employed", "entrepreneur"]):
         profile["occupation"] = "entrepreneur"
     else:
         profile["occupation"] = "unknown"
 
-    # 7. Gender Extraction
-    if any(w in lowered for w in ["female", "woman", "girl", "daughter", "mother"]):
+    # 7. Gender Extraction (explicit markers only, avoiding Father's/Mother's Name false positives)
+    if re.search(r'\b(female|woman|girl|kumari|smt)\b|\b(?:gender|sex)\s*[:\-\=]?\s*f\b|\b(?:d/o|daughter of)\b', lowered):
         profile["gender"] = "Female"
-    elif any(w in lowered for w in ["male", "man", "boy", "son", "father"]):
+    elif re.search(r'\b(male|man|boy|shri)\b|\b(?:gender|sex)\s*[:\-\=]?\s*m\b|\b(?:s/o|son of)\b', lowered):
         profile["gender"] = "Male"
     else:
         profile["gender"] = "unknown"

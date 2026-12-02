@@ -46,7 +46,10 @@ async def upload_document(file: UploadFile = File(...)):
         "saved_path": str(file_path),
         "document_type": classification["document_type"],
         "confidence": classification["confidence"],
-        "ocr_method": ocr_result["ocr_method"],
+        "matched_keywords": classification.get("matched_keywords", []),
+        "secondary_types": classification.get("secondary_types", []),
+        "ocr_method": ocr_result.get("ocr_method", "unknown"),
+        "ocr_error": ocr_result.get("ocr_error"),
         "raw_text": raw_text,
         "extracted_profile": extracted_profile
     }

@@ -55,7 +55,12 @@ export default function SchemeDetailsPage({ schemeId, onBack, onAutofill }) {
       <div className="card" style={{ borderLeft: isEligible ? '5px solid var(--success)' : '5px solid var(--warning)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12 }}>
           <div>
-            <span className="badge badge-info" style={{ marginBottom: 8 }}>{scheme.category}</span>
+            <div style={{ display: 'flex', gap: 8, marginBottom: 8, flexWrap: 'wrap' }}>
+              <span className="badge badge-info">{scheme.category}</span>
+              {scheme.direct_apply && (
+                <span className="badge badge-matched">⚡ Direct Apply Supported</span>
+              )}
+            </div>
             <h1 style={{ fontSize: '1.8rem', fontWeight: 700, color: 'var(--gray-900)' }}>{scheme.name}</h1>
           </div>
           <div>
@@ -78,17 +83,22 @@ export default function SchemeDetailsPage({ schemeId, onBack, onAutofill }) {
           <strong>Notice:</strong> Potentially eligible based on the information provided. Official eligibility is determined solely by government authorities.
         </div>
 
-        {/* Official Source Link */}
-        <div style={{ marginTop: 16 }}>
+        {/* Official Source & Apply Redirect */}
+        <div style={{ marginTop: 16, display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
           <a
-            href={scheme.source_url}
+            href={scheme.apply_url || scheme.source_url}
             target="_blank"
             rel="noreferrer"
             className="btn btn-primary"
-            style={{ fontSize: '0.85rem' }}
+            style={{ fontSize: '0.88rem', textDecoration: 'none' }}
           >
-            Visit Official Source Portal ({scheme.source_url}) <ExternalLink size={14} />
+            Apply on Official Portal ({scheme.portal_name || scheme.source_url}) <ExternalLink size={14} />
           </a>
+          {scheme.ministry && (
+            <span style={{ fontSize: '0.8rem', color: 'var(--gray-600)' }}>
+              <strong>Authority:</strong> {scheme.ministry}
+            </span>
+          )}
         </div>
       </div>
 
@@ -221,7 +231,7 @@ export default function SchemeDetailsPage({ schemeId, onBack, onAutofill }) {
       {/* Action Footer */}
       <div style={{ display: 'flex', gap: 12, marginBottom: 40 }}>
         <button className="btn btn-primary" style={{ flex: 1, padding: 12 }} onClick={() => onAutofill(scheme.id)}>
-          Pre-Fill Scheme Application Form <ArrowRight size={16} />
+          {scheme.direct_apply ? 'Apply Directly & Pre-Fill Application' : 'Pre-Fill Scheme Application Form'} <ArrowRight size={16} />
         </button>
       </div>
     </div>
